@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from market-risk-engine!")
+"""Market risk engine: VaR / Expected Shortfall methods and statistical backtesting."""
