@@ -94,8 +94,23 @@ uv run python -m market_risk_engine.prices     # download and save prices (needs
 uv run python -m market_risk_engine.summary    # descriptive statistics, in-sample VaR/ES, histogram
 uv run python -m market_risk_engine.compare    # all methods, GARCH parameters and volatility plot
 uv run python -m market_risk_engine.backtest   # rolling backtest, tests, exceptions chart
-uv run pytest -q                               # 75 tests, no network needed
+uv run pytest -q                               # 84 tests, no network needed
 ```
+
+### Dashboard
+
+A Streamlit viewer for the saved reports (methods comparison, backtest results, return statistics,
+limitations). It only reads files in `reports/` and never downloads prices.
+
+```bash
+uv run streamlit run app/dashboard.py
+
+# or with Docker
+docker build -t market-risk-engine .
+docker run --rm -p 127.0.0.1:8501:8501 market-risk-engine
+```
+
+Then open http://localhost:8501.
 
 Outputs are written to `reports/`. The day-by-day forecast file is git-ignored.
 
@@ -104,7 +119,8 @@ Outputs are written to `reports/`. The day-by-day forecast file is git-ignored.
 `pytest` covers input validation, textbook normal VaR/ES values, hand-computed historical cases, Monte Carlo against
 closed-form results, the t-distribution ES formula against numerical integration, Kupiec against an independent
 binomial formulation, Christoffersen against hand-computed transition counts, and a no-look-ahead test (changing
-today's and later returns never changes earlier forecasts). Tests that need Yahoo are mocked. CI runs lint, format
+today's and later returns never changes earlier forecasts). The dashboard is tested headlessly with Streamlit's
+`AppTest`. Tests that need Yahoo are mocked. CI runs lint, format
 check and tests on every push.
 
 ## Limitations
@@ -128,7 +144,7 @@ check and tests on every push.
 ## Roadmap
 
 Filtered historical simulation (GARCH volatility with an empirical residual quantile) to address the GARCH
-under-forecasting, an ES backtest, window-length sensitivity, and a Streamlit dashboard.
+under-forecasting, an ES backtest, and window-length sensitivity.
 
 ## Project structure
 
@@ -142,6 +158,9 @@ src/market_risk_engine/
   garch.py                    GARCH(1,1) fit, next-day VaR/ES
   summary.py, compare.py      descriptive statistics and method comparison
   backtest.py                 rolling backtest, Kupiec, Christoffersen
+  report_data.py              loads saved reports for the dashboard
+app/dashboard.py              Streamlit viewer
+Dockerfile                    container for the dashboard
 tests/                        pytest suite
 reports/                      generated tables and figures
 ```

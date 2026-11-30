@@ -1,0 +1,11 @@
+.git
+.venv
+.github
+data
+tests
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.env
+reports/backtest_forecasts_*.csv
