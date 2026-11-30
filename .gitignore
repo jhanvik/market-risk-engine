@@ -16,3 +16,4 @@ data/processed/
 # Secrets and OS files
 .env
 .DS_Store
+reports/backtest_forecasts_*.csv

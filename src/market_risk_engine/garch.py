@@ -8,7 +8,7 @@ one-step variance forecast, so they react to recent volatility, unlike the uncon
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import pandas as pd
@@ -32,6 +32,17 @@ class GarchFit:
     @property
     def persistence(self) -> float:
         return self.alpha + self.beta
+
+    def update(self, r_new: float) -> GarchFit:
+        """Advance the variance recursion one day with fixed parameters (no refit).
+
+        ``sigma_next`` must currently be the forecast for the day whose return is ``r_new``; the result holds the
+        forecast for the following day. ``cond_vol`` is left unchanged (it only describes the fitted window).
+        """
+        e = (float(r_new) - self.mu) * _SCALE
+        var_today = (self.sigma_next * _SCALE) ** 2
+        var_next = self.omega + self.alpha * e**2 + self.beta * var_today
+        return replace(self, sigma_next=float(np.sqrt(var_next)) / _SCALE)
 
 
 def fit_garch(returns: pd.Series, dist: str = "t") -> GarchFit:
