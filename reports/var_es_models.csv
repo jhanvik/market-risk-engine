@@ -1,0 +1,13 @@
+method,confidence,var,es,scope
+historical,0.95,0.010938766227189348,0.01737192365707141,"in-sample, unconditional"
+monte_carlo_normal,0.95,0.01179579389885877,0.014888711597543744,"in-sample, unconditional"
+monte_carlo_t,0.95,0.009603153808888756,0.016194838629373307,"in-sample, unconditional"
+normal,0.95,0.011807781305752236,0.014891611240108217,"in-sample, unconditional"
+garch_normal,0.95,0.020412833979690983,0.025719365308278584,"next-day forecast, conditional"
+garch_t,0.95,0.01981251070888611,0.027404247962234354,"next-day forecast, conditional"
+historical,0.99,0.020214677128454175,0.030089752525780823,"in-sample, unconditional"
+monte_carlo_normal,0.99,0.016839809084075893,0.019345258786801236,"in-sample, unconditional"
+monte_carlo_t,0.99,0.018963880101935553,0.029976183510701457,"in-sample, unconditional"
+normal,0.99,0.016837256442494297,0.01933811374348916,"in-sample, unconditional"
+garch_normal,0.99,0.029067353829226008,0.033370729144514825,"next-day forecast, conditional"
+garch_t,0.99,0.031764533323432195,0.040181479563483086,"next-day forecast, conditional"
