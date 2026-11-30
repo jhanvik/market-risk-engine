@@ -1,0 +1,14 @@
+name: multi_asset_demo
+base_currency: USD
+price_field: adjusted_close
+weights:
+  SPY: 0.25
+  QQQ: 0.10
+  IWM: 0.05
+  EFA: 0.10
+  EEM: 0.05
+  TLT: 0.15
+  IEF: 0.10
+  LQD: 0.10
+  HYG: 0.05
+  GLD: 0.05

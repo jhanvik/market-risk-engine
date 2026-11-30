@@ -1,0 +1,39 @@
+[project]
+name = "market-risk-engine"
+version = "0.1.0"
+description = "Market risk engine: historical, parametric and Monte Carlo VaR and Expected Shortfall with GARCH volatility and statistical backtesting"
+readme = "README.md"
+authors = [
+    { name = "Jhanvi Kasundra" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "arch>=9.0.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
+    "yfinance>=1.8.0",
+]
+
+[project.scripts]
+market-risk-engine = "market_risk_engine:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
