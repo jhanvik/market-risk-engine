@@ -102,6 +102,8 @@ uv run pytest -q                               # 84 tests, no network needed
 A Streamlit viewer for the saved reports (methods comparison, backtest results, return statistics,
 limitations). It only reads files in `reports/` and never downloads prices.
 
+![Backtest tab: historical VaR at 99%, 47 exceptions vs 44.4 expected](docs/dashboard.png)
+
 ```bash
 uv run streamlit run app/dashboard.py
 
